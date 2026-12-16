@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[UTF8,fontset=none]{ctex}
+\setCJKmainfont{Songti.ttc}[Path=/System/Library/Fonts/Supplemental/,FontIndex=6,BoldFont=Songti.ttc,BoldFeatures={FontIndex=1}]
+\usepackage{pgfplots,amsmath,amssymb,hyperref}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{143248}
+\definecolor{sea}{HTML}{146258}
+\setlength{\parindent}{0pt}\pagestyle{empty}
+\begin{document}\color{ink}\linespread{1.25}\selectfont
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 多元统计分析 \hfill 90 min \quad 1 / 10}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 换一个单位，主成分为什么变了？}\par\smallskip\textit{Why do units change PCA?}
+\par\vspace{6mm}{\large\bfseries\color{sea}01 \quad 先做预测}\quad\textit{Make a prediction}\par\medskip
+使用 UCI Wine 的 178 个样本、13 个化学指标。去掉第一列类别标签。把一个变量的单位缩小一千倍，观测值会扩大一千倍。\par{\small Use 178 observations and 13 chemical features from UCI Wine. Exclude the class label. A thousandfold smaller unit multiplies measurements by a thousand.}\par
+\begin{center}\color{sea}$Var(1000 X) = 10^6 Var(X)$\end{center}
+物理对象没有改变，但该变量的方差在总方差中的权重发生了变化。\par{\small The objects are unchanged, yet the variance contribution has changed.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 为什么类别代码不应作为连续变量输入？\par{\small Why exclude the class code?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 其数值差没有定量意义。\par{\small Differences between labels have no metric meaning.}\par\vfill
+{\small Multivariate analysis \quad / \quad 原讲义 PDF 84–90 页 \hfill Teaching Notes \quad 04}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 多元统计分析 \hfill 90 min \quad 2 / 10}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 换一个单位，主成分为什么变了？}\par\smallskip\textit{Why do units change PCA?}
+\par\vspace{6mm}{\large\bfseries\color{sea}02 \quad 寻找投影}\quad\textit{Choose a projection}\par\medskip
+令 X 为按列中心化的矩阵。沿单位方向投影，得分是每行观测与方向向量的内积。\par{\small Centre columns. Each projected score is the inner product of a row and a unit direction.}\par
+\begin{center}\color{sea}$S = X^TX/(n-1) ; Var(Xa) = a^TSa$\end{center}
+先计算得分平方和，再除以自由度。若不固定向量长度，任意非零方差都可被放大。\par{\small Divide the score sum of squares by the degrees of freedom. Without a norm constraint any positive variance can grow indefinitely.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad S 的维度是多少？\par{\small Dimensions of S?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 13 $\times$ 13，每一行对应一个指标。\par{\small 13 by 13, one row per feature.}\par\vfill
+{\small Multivariate analysis \quad / \quad 原讲义 PDF 84–90 页 \hfill Teaching Notes \quad 04}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 多元统计分析 \hfill 90 min \quad 3 / 10}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 换一个单位，主成分为什么变了？}\par\smallskip\textit{Why do units change PCA?}
+\par\vspace{6mm}{\large\bfseries\color{sea}03 \quad 极值与谱分解}\quad\textit{Optimise the projection}\par\medskip
+对单位长度约束引入乘子。目标函数梯度为 2Sa，约束梯度为 2a。\par{\small Introduce a multiplier for unit length. The gradients are 2Sa and 2a.}\par
+\begin{center}\color{sea}$Sa = \lambda a ; a^TSa = \lambda $\end{center}
+驻点不一定是最大点。将 a 写成标准正交特征向量的线性组合，目标值就是特征值的加权平均，权重为系数平方。\par{\small Stationarity alone is insufficient. Expand a in an orthonormal eigenbasis: the variance is a weighted average with squared coefficients.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 最大值何时不对应唯一方向？\par{\small When is the leading direction not unique?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 最大特征值重根时，其特征子空间内任意单位向量均可。\par{\small Any unit vector in a repeated leading eigenspace works.}\par\vfill
+{\small Multivariate analysis \quad / \quad 原讲义 PDF 84–90 页 \hfill Teaching Notes \quad 04}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 多元统计分析 \hfill 90 min \quad 4 / 10}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 换一个单位，主成分为什么变了？}\par\smallskip\textit{Why do units change PCA?}
+\par\vspace{6mm}{\large\bfseries\color{sea}04 \quad 去掉尺度}\quad\textit{Remove units}\par\medskip
+令 D 为各样本标准差组成的对角矩阵。标准化相当于对中心化矩阵的每列除以对应标准差。\par{\small Let D contain sample standard deviations. Divide each centred column by its standard deviation.}\par
+\begin{center}\color{sea}$Z = XD^{-1} ; R = D^{-1} S D^{-1}$\end{center}
+R 的对角线为一。这不是相似变换，特征向量通常会改变。\par{\small The diagonal becomes one. This is not in general a similarity transformation; eigenvectors may change.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 常数列怎么处理？\par{\small What about a constant column?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 先排除或单独报告；标准差为零不能相除。\par{\small Exclude or report separately; division by zero is undefined.}\par\vfill
+{\small Multivariate analysis \quad / \quad 原讲义 PDF 84–90 页 \hfill Teaching Notes \quad 04}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 多元统计分析 \hfill 90 min \quad 5 / 10}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 换一个单位，主成分为什么变了？}\par\smallskip\textit{Why do units change PCA?}
+\par\vspace{6mm}{\large\bfseries\color{sea}05 \quad 读懂 R 输出}\quad\textit{Read R output}\par\medskip
+对同一数据分别运行 prcomp，保持中心化，只改变 scale. 参数。比较解释率之前先核对分母。\par{\small Run prcomp twice, retaining centring and changing only scale. Check the denominator before interpreting ratios.}\par
+\begin{center}\color{sea}$PVE(j) = \lambda _j / \Sigma \lambda _k$\end{center}
+非标准化的前两项为 99.809\% 与 0.174\%；标准化后为 36.199\% 与 19.207\%。两者用的总方差不同。\par{\small The first two shares are 99.809\% and 0.174\% before scaling, 36.199\% and 19.207\% after. Their totals refer to different metrics.}\par
+\vfill
+\begin{center}\begin{tikzpicture}\begin{axis}[width=13cm,height=4.7cm,grid=major,grid style={gray!15},legend style={font=\small},legend pos=north east,xlabel=PC,ylabel={Share (\%)}]\addplot[teal,thick] table[header=false,x index=0,y index=1]{pc.dat};\addplot[red,thick] table[header=false,x index=0,y index=2]{pc.dat};\legend{Raw,Scaled}\end{axis}\end{tikzpicture}\end{center}
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 标准化后总方差是多少？\par{\small Total variance after scaling?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 13，等于相关矩阵的迹。\par{\small 13, the trace of the correlation matrix.}\par\vfill
+{\small Multivariate analysis \quad / \quad 原讲义 PDF 84–90 页 \hfill Teaching Notes \quad 04}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 多元统计分析 \hfill 90 min \quad 6 / 10}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 换一个单位，主成分为什么变了？}\par\smallskip\textit{Why do units change PCA?}
+\par\vspace{6mm}{\large\bfseries\color{sea}06 \quad 识别主导指标}\quad\textit{Find the dominant variable}\par\medskip
+比较第一主成分方向中绝对值最大的系数。原尺度为第 13 个指标脯氨酸，标准化后为第 7 个指标类黄酮。\par{\small Compare absolute PC1 coefficients. Proline leads on the original scale and flavanoids after scaling.}\par
+\begin{center}\color{sea}$scores = X V ;  X = U \Sigma  V^T$\end{center}
+方向系数说明如何组合变量，得分说明样本落在何处。系数大小不是因果效应。\par{\small Directions combine variables; scores locate observations. A large coefficient is not a causal effect.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 整列方向取反，得分如何变化？\par{\small Reverse a direction. What happens?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 对应得分也反号，重构不变。\par{\small Scores reverse too; reconstruction is unchanged.}\par\vfill
+{\small Multivariate analysis \quad / \quad 原讲义 PDF 84–90 页 \hfill Teaching Notes \quad 04}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 多元统计分析 \hfill 90 min \quad 7 / 10}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 换一个单位，主成分为什么变了？}\par\smallskip\textit{Why do units change PCA?}
+\par\vspace{6mm}{\large\bfseries\color{sea}07 \quad 解释双标图}\quad\textit{Interpret a biplot}\par\medskip
+使用相关载荷时，每个变量在第 j 轴上的坐标是特征向量对应元素乘以特征值平方根。\par{\small For correlation loadings, multiply eigenvector coordinates by the square roots of eigenvalues.}\par
+\begin{center}\color{sea}$R = V \Lambda  V^T ; L = V \Lambda ^{1/2}$\end{center}
+完整载荷行向量的内积恢复相关系数。截到二维后，丢弃的轴仍可能贡献很大。\par{\small Full loading row dot products recover correlations. Omitted axes can contribute substantially after projection.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 二维箭头近似垂直就一定不相关吗？\par{\small Do perpendicular arrows prove zero correlation?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 不一定，先检查缩放方式与二维表示质量。\par{\small No. Check scaling and quality of representation.}\par\vfill
+{\small Multivariate analysis \quad / \quad 原讲义 PDF 84–90 页 \hfill Teaching Notes \quad 04}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 多元统计分析 \hfill 90 min \quad 8 / 10}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 换一个单位，主成分为什么变了？}\par\smallskip\textit{Why do units change PCA?}
+\par\vspace{6mm}{\large\bfseries\color{sea}08 \quad 降维付出的代价}\quad\textit{Quantify the loss}\par\medskip
+用前两个主成分重构标准化矩阵。丢弃部分的平方和由剩余奇异值决定。\par{\small Reconstruct the scaled matrix with two components. Discarded singular values determine squared error.}\par
+\begin{center}\color{sea}$1 - (0.36199 + 0.19207) \approx  0.44594$\end{center}
+二维图未表示约 44.6\% 的标准化总方差，不能仅凭二维图判断所有样本结构。\par{\small About 44.6\% of standardised variance is absent. The plot cannot settle every claim about structure.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 原尺度解释率高是否证明模型更好？\par{\small Does a higher unscaled share mean a better model?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 不能，比较对象的度量已变。\par{\small No, the underlying metrics differ.}\par\vfill
+{\small Multivariate analysis \quad / \quad 原讲义 PDF 84–90 页 \hfill Teaching Notes \quad 04}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 多元统计分析 \hfill 90 min \quad 9 / 10}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 换一个单位，主成分为什么变了？}\par\smallskip\textit{Why do units change PCA?}
+\par\vspace{6mm}{\large\bfseries\color{sea}09 \quad 复核稳健性}\quad\textit{Check robustness}\par\medskip
+把脯氨酸一列除以一千，重新执行两种 PCA。预期标准化结果除符号外不变，原始结果则可能变化。\par{\small Divide proline by a thousand and repeat. Expect scaled PCA to remain unchanged up to signs, unlike raw PCA.}\par
+\begin{center}\color{sea}$scale(cX) = scale(X), c > 0$\end{center}
+比较方向时按绝对内积对齐，重根则比较子空间。该实验只控制单位，不排除异常值的影响。\par{\small Compare directions by absolute inner product, or subspaces for tied eigenvalues. This tests units, not robustness to outliers.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 标准化能消除离群值影响吗？\par{\small Does scaling remove outlier influence?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 不能。均值和标准差本身就对极端值敏感。\par{\small No. Both means and standard deviations are sensitive.}\par\vfill
+{\small Multivariate analysis \quad / \quad 原讲义 PDF 84–90 页 \hfill Teaching Notes \quad 04}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 多元统计分析 \hfill 90 min \quad 10 / 10}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 换一个单位，主成分为什么变了？}\par\smallskip\textit{Why do units change PCA?}
+\par\vspace{6mm}{\large\bfseries\color{sea}10 \quad 独立研究任务}\quad\textit{Independent investigation}\par\medskip
+提交两份图、一张解释率表与一段选择理由。明确研究对象是实际波动量，还是相对各自标准差的变化。\par{\small Submit two figures, a variance table and a reasoned choice. Distinguish absolute variation from variation in standard-deviation units.}\par
+\begin{center}\color{sea}UCI Wine · DOI 10.24432/C5PC7J\end{center}
+评分依据：数据处理、谱分解解释、图形局限、研究结论各占四分之一。资料来源：Aeberhard 与 Forina，UCI Wine。\par{\small Assess preprocessing, spectral reasoning, limitations and conclusions equally. Data: Aeberhard and Forina, UCI Wine.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 如何避免预测任务中的信息泄漏？\par{\small How do you prevent leakage?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 只用训练集估计均值、尺度与主成分方向，再应用于测试集。\par{\small Fit all transformations on training data only.}\par\vfill
+{\small Multivariate analysis \quad / \quad 原讲义 PDF 84–90 页 \hfill Teaching Notes \quad 04}
+\newpage
+\end{document}

@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[UTF8,fontset=none]{ctex}
+\setCJKmainfont{Songti.ttc}[Path=/System/Library/Fonts/Supplemental/,FontIndex=6,BoldFont=Songti.ttc,BoldFeatures={FontIndex=1}]
+\usepackage{pgfplots,amsmath,amssymb,hyperref}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{143248}
+\definecolor{sea}{HTML}{146258}
+\setlength{\parindent}{0pt}\pagestyle{empty}
+\begin{document}\color{ink}\linespread{1.25}\selectfont
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 统计推断 \hfill 90 min \quad 1 / 8}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 如何在固定误报率下获得最大功效？}\par\smallskip\textit{Which test maximises power?}
+\par\vspace{6mm}{\large\bfseries\color{sea}01 \quad 把检验改写成优化}\quad\textit{Reframe the test}\par\medskip
+两个简单假设分别对应密度 f$_0$ 与 f$_1$。检验函数 $\phi $ 表示看到样本后拒绝原假设的概率。先让学生解释为什么不能总是拒绝。\par{\small For two simple hypotheses, the test function is the rejection probability given the data. Why not always reject?}\par
+\begin{center}\color{sea}$max E_1\phi     subject to E_0\phi  \le  \alpha ,   0 \le  \phi  \le  1$\end{center}
+总拒绝的功效为一，但第一类错误率也为一。最强检验比较的是同一个错误预算下的功效。\par{\small Always rejecting has power one and size one. Compare tests at a common type I error budget.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 总以概率 $\alpha $ 拒绝，功效是多少？\par{\small Power of rejecting with constant probability $\alpha $?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad $\alpha $，与样本无关，可作为比较基线。\par{\small $\alpha $, a data-independent baseline.}\par\vfill
+{\small Statistical inference \quad / \quad 原讲义 PDF 53–58 页 \hfill Teaching Notes \quad 03}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 统计推断 \hfill 90 min \quad 2 / 8}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 如何在固定误报率下获得最大功效？}\par\smallskip\textit{Which test maximises power?}
+\par\vspace{6mm}{\large\bfseries\color{sea}02 \quad 优先选择哪些样本}\quad\textit{Rank outcomes}\par\medskip
+两个区域都消耗 0.01 的原假设概率，在备择下却分别覆盖 0.04 与 0.15。优先选后者。若成本不同，要比较收益与成本的比值。\par{\small Two regions cost 0.01 each under the null but capture 0.04 and 0.15 under the alternative. Choose the second. Unequal costs call for ratios.}\par
+\begin{center}\color{sea}$\Lambda  = f_1 / f_0$\end{center}
+当原假设密度为零而备择密度为正时，拒绝不消耗预算。用密度之差可避免除零。\par{\small Reject at no cost wherever only the alternative has positive density. Use a difference to avoid dividing by zero.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 若两密度均为零？\par{\small What if both densities vanish?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 该处决策不改变两类期望。\par{\small The decision changes neither expectation.}\par\vfill
+{\small Statistical inference \quad / \quad 原讲义 PDF 53–58 页 \hfill Teaching Notes \quad 03}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 统计推断 \hfill 90 min \quad 3 / 8}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 如何在固定误报率下获得最大功效？}\par\smallskip\textit{Which test maximises power?}
+\par\vspace{6mm}{\large\bfseries\color{sea}03 \quad 阈值与随机化}\quad\textit{Boundary randomisation}\par\medskip
+取 k 非负。在 f$_1$ 大于 kf$_0$ 时拒绝，小于时不拒绝，相等时以概率 $\gamma $ 拒绝。\par{\small Choose a nonnegative k. Reject above the threshold, accept below it and randomise at equality.}\par
+\begin{center}\color{sea}$P_0(\Lambda >k) + \gamma P_0(\Lambda =k) = \alpha $\end{center}
+若严格超过阈值的概率为 0.03，边界质量为 0.08，目标为 0.05，则剩余预算为 0.02。\par{\small If the strict tail costs 0.03 and the boundary weighs 0.08, a target of 0.05 leaves 0.02.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 此时 $\gamma $ 等于多少？\par{\small Find $\gamma $.}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 0.25，只有落在边界才随机化。\par{\small 0.25, only on the boundary.}\par\vfill
+{\small Statistical inference \quad / \quad 原讲义 PDF 53–58 页 \hfill Teaching Notes \quad 03}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 统计推断 \hfill 90 min \quad 4 / 8}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 如何在固定误报率下获得最大功效？}\par\smallskip\textit{Which test maximises power?}
+\par\vspace{6mm}{\large\bfseries\color{sea}04 \quad 证明最优性}\quad\textit{Prove optimality}\par\medskip
+将阈值检验记为 $\phi $*，任取可行检验 $\phi $。分三种情况检验两个因子的符号。\par{\small Compare the threshold rule with any feasible test. Check the signs separately above, below and at the boundary.}\par
+\begin{center}\color{sea}$(\phi *-\phi )(f_1-kf_0) \ge  0$\end{center}
+积分并移项得到功效差至少为 k 乘以两检验在原假设下拒绝概率之差。前者恰好用尽预算，因此下界非负。\par{\small Integrate and rearrange. The power gain is at least k times the size difference, nonnegative because the threshold test exhausts the budget.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 论证中何处用到 k 非负？\par{\small Where does nonnegativity of k matter?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 由 E$_0$$\phi $* $\ge $ E$_0$$\phi $ 推出乘上 k 后方向不变。\par{\small It preserves the size inequality after multiplication.}\par\vfill
+{\small Statistical inference \quad / \quad 原讲义 PDF 53–58 页 \hfill Teaching Notes \quad 03}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 统计推断 \hfill 90 min \quad 5 / 8}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 如何在固定误报率下获得最大功效？}\par\smallskip\textit{Which test maximises power?}
+\par\vspace{6mm}{\large\bfseries\color{sea}05 \quad 正态模型}\quad\textit{Normal location}\par\medskip
+独立同分布正态样本，方差 $\sigma $$^2$ 已知，检验 $\mu $$_0$ 对 $\mu $$_1$，且 $\mu $$_1$ 大于 $\mu $$_0$。写出两个平方和并相减，二次项消去。\par{\small For independent normal observations with known variance, compare a null mean with a larger alternative. Subtract the two sums of squares.}\par
+\begin{center}\color{sea}$log \Lambda  = n(\mu _1-\mu _0)[\bar x-(\mu _0+\mu _1)/2]/\sigma ^2$\end{center}
+样本均值前的系数为正，似然比随样本均值递增。拒绝域因此在右尾，而不是因为题目中出现了正态分布。\par{\small The positive slope, not normality alone, puts the rejection region in the right tail.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 若备择均值更小呢？\par{\small What if the alternative mean is smaller?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 系数变号，改为左尾。\par{\small The slope reverses and the test uses the left tail.}\par\vfill
+{\small Statistical inference \quad / \quad 原讲义 PDF 53–58 页 \hfill Teaching Notes \quad 03}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 统计推断 \hfill 90 min \quad 6 / 8}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 如何在固定误报率下获得最大功效？}\par\smallskip\textit{Which test maximises power?}
+\par\vspace{6mm}{\large\bfseries\color{sea}06 \quad 校准与功效}\quad\textit{Calibrate power}\par\medskip
+记 $\delta $ 为真实均值与原假设均值之差除以总体标准差。原假设下标准化样本均值服从标准正态分布。\par{\small Let $\delta $ be the shift in population standard deviations. Standardise the sample mean under the null.}\par
+\begin{center}\color{sea}$\pi (\delta ) = \Phi (\sqrt n \delta  - z_{1-\alpha})$\end{center}
+取 $\alpha $ 为 0.05、$\delta $ 为 0.4。样本量为 10、30、60 时，R 给出 0.3520、0.7075、0.9270。\par{\small At size 0.05 and shift 0.4, R gives powers 0.3520, 0.7075 and 0.9270 for 10, 30 and 60 observations.}\par
+\vfill
+\begin{center}\begin{tikzpicture}\begin{axis}[width=13cm,height=4.7cm,grid=major,grid style={gray!15},legend style={font=\small},legend pos=north west,xlabel=$\delta$,ylabel=Power]\foreach \n in {10,30,60}{\addplot[thick] table {curve\n.dat};}\legend{10,30,60}\end{axis}\end{tikzpicture}\end{center}
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 为何所有曲线经过同一点？\par{\small Why do the curves intersect?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad $\delta $ 为零时检验功效就是原假设下的拒绝概率 $\alpha $。\par{\small At zero shift the power equals the size.}\par\vfill
+{\small Statistical inference \quad / \quad 原讲义 PDF 53–58 页 \hfill Teaching Notes \quad 03}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 统计推断 \hfill 90 min \quad 7 / 8}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 如何在固定误报率下获得最大功效？}\par\smallskip\textit{Which test maximises power?}
+\par\vspace{6mm}{\large\bfseries\color{sea}07 \quad 从最强到一致最强}\quad\textit{From MP to UMP}\par\medskip
+考虑所有大于原假设值的备择均值。刚才校准出的临界值中没有出现具体的备择均值。\par{\small Consider every alternative mean above the null. The calibrated cutoff contains no particular alternative.}\par
+\begin{center}\color{sea}$\bar x > \mu _0 + \sigma  z_{1-\alpha} / \sqrt n$\end{center}
+同一右尾检验对每个上侧简单备择都最强，故对这一侧的复合备择一致最强。\par{\small The same upper-tail rule is most powerful for each simple alternative on that side, hence uniformly most powerful there.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 为什么不能直接推广到双侧？\par{\small Why not both sides?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 另一侧的最强检验需要左尾，两种拒绝域不能同时满足。\par{\small Lower alternatives require the opposite tail.}\par\vfill
+{\small Statistical inference \quad / \quad 原讲义 PDF 53–58 页 \hfill Teaching Notes \quad 03}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 统计推断 \hfill 90 min \quad 8 / 8}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 如何在固定误报率下获得最大功效？}\par\smallskip\textit{Which test maximises power?}
+\par\vspace{6mm}{\large\bfseries\color{sea}08 \quad 反推样本量}\quad\textit{Plan a study}\par\medskip
+要求显著性水平 0.05，在标准化效应 0.4 处达到至少 80\% 的功效。先对功效函数取正态分位数，再隔离样本量。\par{\small Target 80\% power at effect 0.4 and level 0.05. Invert the normal CDF before solving for sample size.}\par
+\begin{center}\color{sea}$n \ge  [(z_{0.95} + z_{0.80})/0.4]^2$\end{center}
+连续解约 38.64，最小整数为 39。评价时要求解释已知方差、独立性与单侧方向各在哪一步使用。\par{\small The continuous solution is about 38.64. Round up to 39 and identify where independence, known variance and direction entered.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 若效应减半，连续解如何变化？\par{\small Halve the effect size. What happens?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 需要约四倍样本，因效应量出现在分母的平方中。\par{\small It quadruples because the effect is squared in the denominator.}\par\vfill
+{\small Statistical inference \quad / \quad 原讲义 PDF 53–58 页 \hfill Teaching Notes \quad 03}
+\newpage
+\end{document}

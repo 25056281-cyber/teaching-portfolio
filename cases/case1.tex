@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[UTF8,fontset=none]{ctex}
+\setCJKmainfont{Songti.ttc}[Path=/System/Library/Fonts/Supplemental/,FontIndex=6,BoldFont=Songti.ttc,BoldFeatures={FontIndex=1}]
+\usepackage{pgfplots,amsmath,amssymb,hyperref}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{143248}
+\definecolor{sea}{HTML}{146258}
+\setlength{\parindent}{0pt}\pagestyle{empty}
+\begin{document}\color{ink}\linespread{1.25}\selectfont
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 数学分析 \hfill 25 min \quad 1 / 4}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 主项抵消后，误差有多大？}\par\smallskip\textit{What survives cancellation?}
+\par\vspace{6mm}{\large\bfseries\color{sea}01 \quad 先判断比较尺度}\quad\textit{Choose a scale}\par\medskip
+先给出两个极限，让学生各写一个预测。若只知道两函数的比值趋于一，能否确定它们的差与平方项的比值？\par{\small Predict both limits. Does a ratio tending to one determine a difference on the quadratic scale?}\par
+\begin{center}\color{sea}$log(1+x)/x \to  1 ;   [log(1+x)-x]/x^2 \to  ?$\end{center}
+令余项为 r。等价只说明 r/x 趋于零。取 r 为零、平方项或负平方项，第一问不变，第二问却有三个答案。\par{\small Write the error as r. Equivalence controls r/x only. Zero, positive and negative quadratic errors give three different answers.}\par
+\vfill
+\begin{center}\begin{tikzpicture}\begin{axis}[width=13cm,height=4.7cm,grid=major,grid style={gray!15},legend style={font=\small},legend pos=north west,xlabel=x]\addplot[teal,thick,domain=-.6:.6,samples=80]{ln(1+x)};\addplot[red,domain=-.6:.6]{x};\legend{log(1+x),x}\end{axis}\end{tikzpicture}\end{center}
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 若 r 是 x 的三次方，第二问的值是多少？\par{\small What if r is cubic?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 0。除以平方项后仅剩 x。\par{\small Zero: division leaves x.}\par\vfill
+{\small Analysis \quad / \quad 原讲义 PDF 5–9 页 \hfill Teaching Notes \quad 01}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 数学分析 \hfill 25 min \quad 2 / 4}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 主项抵消后，误差有多大？}\par\smallskip\textit{What survives cancellation?}
+\par\vspace{6mm}{\large\bfseries\color{sea}02 \quad 找出第一项非零项}\quad\textit{Find the first surviving term}\par\medskip
+不要一开始就展开到任意高阶。先看分母，再找分子中被抵消的项。对数在零点附近三阶可导。\par{\small Start from the denominator. The logarithm is smooth near zero; identify the terms removed by subtraction.}\par
+\begin{center}\color{sea}$log(1+x) = x - x^2/2 + x^3/3 + O(x^4)$\end{center}
+一次项抵消后除以平方项，得到负二分之一加上趋于零的项。若再加回二次项，就需要保留三阶系数。\par{\small Subtract x and divide by its square. The constant is minus one half. Cancelling the quadratic term next requires the cubic coefficient.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 分子再加 x$^2$/2，分母改成 x$^3$ 呢？\par{\small Cancel the quadratic term and divide by the cube.}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 1/3。四阶余项除以三次方后趋于零。\par{\small One third. The remaining error vanishes.}\par\vfill
+{\small Analysis \quad / \quad 原讲义 PDF 5–9 页 \hfill Teaching Notes \quad 01}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 数学分析 \hfill 25 min \quad 3 / 4}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 主项抵消后，误差有多大？}\par\smallskip\textit{What survives cancellation?}
+\par\vspace{6mm}{\large\bfseries\color{sea}03 \quad 何时可以替换}\quad\textit{A sufficient criterion}\par\medskip
+把问题写成替换前后的差。只要替换误差相对于最终分母可以忽略，两极限若存在就相同。\par{\small Compare the two quotients directly. A replacement is safe if its error is negligible relative to the final denominator.}\par
+\begin{center}\color{sea}$(f-h)/d - (g-h)/d = (f-g)/d$\end{center}
+当 d 在去心邻域非零，且 f$-$g 是 d 的高阶无穷小，差趋于零。这并不要求表达式中没有减号。\par{\small For nonzero d near the limit point, an error of smaller order than d makes the difference vanish, even under subtraction.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 在 (sin x$-$2x)/x 中能用 x 代替 sin x 吗？\par{\small Replace sin x by x in (sin x$-$2x)/x?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 可以，误差除以 x 趋于零，答案为 $-$1。\par{\small Yes. The scaled error vanishes and the limit is $-$1.}\par\vfill
+{\small Analysis \quad / \quad 原讲义 PDF 5–9 页 \hfill Teaching Notes \quad 01}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 数学分析 \hfill 25 min \quad 4 / 4}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 主项抵消后，误差有多大？}\par\smallskip\textit{What survives cancellation?}
+\par\vspace{6mm}{\large\bfseries\color{sea}04 \quad 数值证据与证明}\quad\textit{Evidence and proof}\par\medskip
+将 x 依次缩小十倍。先观察误差本身，再观察除以平方项后的变化。用 log1p 避免直接计算 1+x 时损失小量。\par{\small Reduce x by factors of ten. Use log1p to avoid losing small increments when forming 1+x.}\par
+\begin{center}\color{sea}$x = 0.1, 0.01, 0.001 \to  -0.468982, -0.496692, -0.499667$\end{center}
+以上为 R 计算结果。更小的 x 仍可能出现相消误差。课堂评价要求学生写明展开阶数的理由，而非用数值近似代替证明。\par{\small These R values suggest a limit but do not prove it. Ask for an error bound and a justification of the truncation order.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 求 (exp(x)$-$1$-$x)/x$^2$ 的极限。\par{\small Find the limit of (exp(x)$-$1$-$x)/x$^2$.}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 1/2。保留常数、一次、二次项，余项为三阶。\par{\small One half, from the second-order Taylor polynomial.}\par\vfill
+{\small Analysis \quad / \quad 原讲义 PDF 5–9 页 \hfill Teaching Notes \quad 01}
+\newpage
+\end{document}

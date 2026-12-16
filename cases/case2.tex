@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[UTF8,fontset=none]{ctex}
+\setCJKmainfont{Songti.ttc}[Path=/System/Library/Fonts/Supplemental/,FontIndex=6,BoldFont=Songti.ttc,BoldFeatures={FontIndex=1}]
+\usepackage{pgfplots,amsmath,amssymb,hyperref}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{143248}
+\definecolor{sea}{HTML}{146258}
+\setlength{\parindent}{0pt}\pagestyle{empty}
+\begin{document}\color{ink}\linespread{1.25}\selectfont
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 概率论 \hfill 30 min \quad 1 / 4}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 两两独立就是相互独立吗？}\par\smallskip\textit{Pairwise or mutual independence?}
+\par\vspace{6mm}{\large\bfseries\color{sea}01 \quad 把事件写成集合}\quad\textit{Represent events as sets}\par\medskip
+独立抛两枚公平硬币。A 表示第一枚正面，B 表示第二枚正面，C 表示两枚相同。先请学生列出所有可能结果。\par{\small Toss two fair coins independently. A and B mean heads on the first and second toss; C means matching faces.}\par
+\begin{center}\color{sea}HH: 111     HT: 100     TH: 010     TT: 001\end{center}
+三位数字分别记录 A、B、C 是否发生。每行概率为四分之一，每列有两个一。因此三个边际概率都为二分之一。\par{\small Bits record A, B and C. Each row has probability one quarter. Each event occupies two rows.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 只知道第一枚正面，C 的概率是多少？\par{\small Given A, how likely is C?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 1/2。剩下 HH 和 HT 两个等可能结果。\par{\small One half: HH and HT remain equally likely.}\par\vfill
+{\small Probability \quad / \quad 原讲义 PDF 103–104 页 \hfill Teaching Notes \quad 02}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 概率论 \hfill 30 min \quad 2 / 4}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 两两独立就是相互独立吗？}\par\smallskip\textit{Pairwise or mutual independence?}
+\par\vspace{6mm}{\large\bfseries\color{sea}02 \quad 逐对验证}\quad\textit{Check every pair}\par\medskip
+不要只验证 A 与 B。让三组学生分别检查三个交集，再说明它们为什么都只有一个基本结果。\par{\small Have three groups check one pair each. Explain why all three intersections contain the same outcome.}\par
+\begin{center}\color{sea}$P(AB) = P(AC) = P(BC) = 1/4$\end{center}
+这里 AB 表示交集。每一对的交集概率均为两个边际概率的乘积。两两独立的条件已经全部满足。\par{\small AB denotes intersection. Every joint probability equals the product of its two marginals.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad A 与 B 互斥吗？\par{\small Are A and B mutually exclusive?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 不互斥，HH 同时属于两事件。正概率互斥事件不可能独立。\par{\small No. HH belongs to both. Disjoint events of positive probability cannot be independent.}\par\vfill
+{\small Probability \quad / \quad 原讲义 PDF 103–104 页 \hfill Teaching Notes \quad 02}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 概率论 \hfill 30 min \quad 3 / 4}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 两两独立就是相互独立吗？}\par\smallskip\textit{Pairwise or mutual independence?}
+\par\vspace{6mm}{\large\bfseries\color{sea}03 \quad 增加一条信息}\quad\textit{Add a second observation}\par\medskip
+如果已知两个硬币都是正面，是否还需要猜测它们是否相同？把这一判断写成条件概率。\par{\small If both coins are heads, do we still need to guess whether they match? Translate this into conditional probability.}\par
+\begin{center}\color{sea}$P(C|AB) = 1 ;    P(ABC) = 1/4 \ne  1/8$\end{center}
+三个事件相互独立需要三组两两等式和一组三重等式。单独知道 A 或 B 不改变 C 的概率，同时知道两者就能确定 C。\par{\small Mutual independence needs three pair identities and the triple identity. Knowing either event alone tells us nothing about C; knowing both determines C.}\par
+\vfill
+
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 改成两枚不同，结论如何？\par{\small What if C means different faces?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 仍两两独立，但三重交集为空。\par{\small Still pairwise independent, but the triple intersection is empty.}\par\vfill
+{\small Probability \quad / \quad 原讲义 PDF 103–104 页 \hfill Teaching Notes \quad 02}
+\newpage
+{\color{sea}\bfseries 叶珅儒 \quad / \quad 概率论 \hfill 30 min \quad 4 / 4}\par\medskip\hrule
+\vspace{7mm}{\Large\bfseries 两两独立就是相互独立吗？}\par\smallskip\textit{Pairwise or mutual independence?}
+\par\vspace{6mm}{\large\bfseries\color{sea}04 \quad 模拟不是证明}\quad\textit{Simulation is not proof}\par\medskip
+固定随机种子 2026，模拟十万次。比较三个两两交集与三重交集，解释为什么本实验中这四个频率完全一致。\par{\small With seed 2026 simulate 100,000 trials. Why are all four empirical intersections exactly equal?}\par
+\begin{center}\color{sea}$AB = AC = BC = ABC : 0.25005$\end{center}
+四个交集都是 HH，因此每次模拟的指示变量逐项相等。频率接近理论值只是检验程序，集合关系才是证明。\par{\small Every intersection is HH. The indicators agree on each trial. Frequencies check the implementation, while the sets prove the claim.}\par
+\vfill
+\begin{center}\begin{tikzpicture}\begin{axis}[width=13cm,height=4.7cm,grid=major,grid style={gray!15},legend style={font=\small},legend pos=north west,xtick={1,2,3,4,5},xticklabels={AB,AC,BC,ABC,Product},ymin=0,ymax=.32]\addplot[ybar,fill=teal] coordinates {(1,.25)(2,.25)(3,.25)(4,.25)(5,.125)};\end{axis}\end{tikzpicture}\end{center}
+\vfill\hrule\medskip
+{\bfseries\color{sea}课堂追问}\quad 三个事件的指示变量之和的方差是多少？\par{\small Variance of the sum of the three indicators?}\par\medskip
+{\bfseries\color{sea}参考解答}\quad 3/4。两两独立令协方差为零，每项方差为 1/4。\par{\small Three quarters: pairwise independence eliminates all covariance terms.}\par\vfill
+{\small Probability \quad / \quad 原讲义 PDF 103–104 页 \hfill Teaching Notes \quad 02}
+\newpage
+\end{document}

@@ -4,6 +4,7 @@
 @media(max-width:860px){.grid{grid-template-columns:1fr 1fr}nav{font-size:14px;gap:9px}}@media(max-width:620px){.grid{grid-template-columns:1fr}nav,main,footer{padding-inline:18px}nav a{display:none}header{position:relative;padding:28px 0}header img{position:absolute;right:0;top:24px;width:66px;height:83px}h1{font-size:32px}header p{margin-top:30px}h2{font-size:24px}.row{gap:5px}.spread img{max-width:134px}}
 </style>
 <nav></nav><main></main><footer></footer><dialog><button onclick="this.parentNode.close()">关闭 / Close ×</button><img alt="Preview"></dialog>
+<script src="cases/lessons.js"></script>
 <script>
 const books=[
 [6,'高等代数讲义与习题','Advanced Algebra: Notes and Exercises','从消元法到线性变换，比较方程组的计算步骤与解空间的几何结构。','Connect elimination to the geometry of solution spaces and the algebra of linear maps.',351,34],
@@ -12,7 +13,7 @@ const books=[
 [3,'矩阵理论与统计机器学习基础','Matrix Algebra for Statistical Learning','逐项展开矩阵运算，核对维度，再将结果用于广义线性模型。','Check dimensions and expand matrix identities component by component before applying them to GLMs.',39,16],
 [4,'多元统计分析','Multivariate Analysis','把特征分解与主成分分析联系起来，结合 R 输出解释得分与载荷。','Link eigendecomposition to principal components, then interpret scores and loadings in R.',122,30],
 [5,'统计推断','Statistical Inference','从似然函数的构造出发，串联参数估计、似然比检验和检验功效。','From constructing a likelihood to estimating parameters, testing hypotheses and comparing power.',86,23]]
-let en=false,filter=0
+let en=location.search.includes('en=1'),filter=0
 const t=(a,b)=>en?b:a,$=x=>document.querySelector(x)
 function show(i){$('dialog img').src='images/'+i+'-1.webp';$('dialog').showModal()}
 function render(){
@@ -22,6 +23,7 @@ $('main').innerHTML='<header><div><small>MATHEMATICS / STATISTICS</small><h1>'+t
 [t('从反例进入证明','Counterexamples first'),t('为什么 sin x 与 x 在零点附近等价，却不能在 sin x − x 中直接替换？先让学生预测，再用泰勒展开找出被抵消后留下的首项。','Why does substituting x for sin x fail in sin x − x? Predict the result first, then use a Taylor expansion to recover the leading term.')],
 [t('从输出回到模型','Reading model output'),t('在预测性商业分析课上，将回归系数与散点图对读，让学生分别说明斜率的单位、预测范围和模型的局限。','In predictive business analytics, compare coefficients with scatterplots and ask students to explain units, prediction ranges and model limitations.')],
 [t('根据错因改写练习','Revising exercises'),t('在统计推断中，把总体比例与回归斜率放在一起比较。学生先判断估计对象，再选择标准误和参考分布。','Compare a population proportion with a regression slope. Identify the estimand before choosing the standard error and reference distribution.')]].map(([a,b])=>'<div><h3>'+a+'</h3><p>'+b+'</p></div>').join('')+'</div></section><section id="about"><h2>'+t('学术背景与研究方向','Background and research')+'</h2><p>'+t('本科毕业于成都信息工程大学信息与计算科学专业，现攻读统计学硕士学位。研究方向为贝叶斯多元统计、稀疏精度矩阵和随机波动模型。','I studied Information and Computing Science at Chengdu University of Information Technology. My master’s research focuses on Bayesian multivariate statistics, sparse precision matrices and stochastic volatility.')+'</p><small>'+t('本页为个人教学与学习资料展示，不代表院校官方课程。','Personal teaching and study materials, not official university publications.')+'</small></section>'
+$('#method').innerHTML='<h2>'+t('独立教研与教学案例','Teaching cases & course design')+'</h2>'+lessons.map((l,i)=>'<a style="display:block;border-bottom:1px solid #ddd;padding:18px 0" href="cases/index.html?case='+(i+1)+(en?'&en=1':'')+'"><small>0'+(i+1)+'　'+l[+en]+' · '+(i<2?t('本科基础','Foundations'):t('高阶专题','Advanced'))+' · '+l[4]+' min</small><h3>'+l[2+Number(en)]+' ↗</h3></a>').join('')
 $('footer').innerHTML='<a href="mailto:25056281@siswa.um.edu.my">25056281@siswa.um.edu.my</a><a href="#">↑ '+t('返回顶部','Back to top')+'</a>'}
 render()
 </script></html>
